@@ -15,3 +15,19 @@ __pycache__/
 
 # Local benchmark runs
 /benchmarks/_runs/
+
+# Secrets
+secrets.md
+.env
+.env.*
+
+# Lean / Lake
+.lake/
+lake-packages/
+build/
+
+# Python packaging / tooling
+*.egg-info/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
