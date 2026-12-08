@@ -195,4 +195,99 @@ example : (5 : ZMod 41) ^ 3 = 2 := by decide
 example : (28 : ZMod 41) ^ 2 = 5 := by decide
 example : (13 : ZMod 41) ^ 2 = 5 := by decide
 
+
+/-- Given a non-residue and a nonzero square, Tonelli--Shanks terminates. -/
+theorem tonelli_shanks_correct {p : ℕ} [Fact p.Prime] {a r t c : (ZMod p)ˣ} {m : ℕ}
+    (hinv1 : r ^ 2 = a * t)
+    (hinv2 : orderOf c = 2 ^ m)
+    (hinv3 : t ^ (2 ^ (m - 1)) = 1) :
+    ∃ r', r' ^ 2 = a := by
+  induction m using Nat.strong_induction_on generalizing r t c with
+  | h m ih =>
+    by_cases ht : t = 1
+    · refine ⟨r, ?_⟩
+      simpa [ht] using hinv1
+    · have hm : 1 ≤ m := by
+        by_contra hm
+        have hm0 : m = 0 := by omega
+        simp [hm0] at hinv3
+        exact ht hinv3
+      obtain ⟨i, hi1, him, hi, hmin⟩ := exists_min_i hm hinv3 ht
+      let b := c ^ (2 ^ (m - i - 1))
+      have hstep := tonelli_step hi1 him hinv1 hinv2 hi hmin
+      obtain ⟨r', hr'⟩ := ih i him hstep.1 hstep.2.1 hstep.2.2
+      exact ⟨r', hr'⟩
+
+/-- The initial Tonelli--Shanks state satisfies the three invariants. -/
+theorem tonelli_initial_invariants {p s q : ℕ} [Fact p.Prime] {a z : (ZMod p)ˣ}
+    (hp2 : p ≠ 2) (hs : 1 ≤ s) (_hq : q ≠ 0)
+    (hodd : Odd q) (ha : a ^ (2 ^ (s - 1) * q) = 1)
+    (hz : z ^ (2 ^ (s - 1) * q) = -1) :
+    let r := a ^ ((q + 1) / 2)
+    let c := z ^ q
+    let t := a ^ q
+    r ^ 2 = a * t ∧ orderOf c = 2 ^ s ∧ t ^ (2 ^ (s - 1)) = 1 := by
+  dsimp only
+  have he : 2 * ((q + 1) / 2) = q + 1 := by
+    obtain ⟨k, hk⟩ := hodd
+    omega
+  refine ⟨?_, ?_, ?_⟩
+  · rw [← pow_mul, Nat.mul_comm ((q + 1) / 2) 2, he, pow_succ, mul_comm]
+  · have hs' : s - 1 + 1 = s := by omega
+    rw [← hs']
+    apply orderOf_eq_prime_pow (p := 2) (n := s - 1)
+    · rw [← pow_mul, Nat.mul_comm q (2 ^ (s - 1)), hz]
+      exact neg_one_ne_one_units (p := p) hp2
+    · calc
+        (z ^ q) ^ (2 ^ (s - 1 + 1)) = (z ^ q) ^ (2 ^ (s - 1) * 2) := by
+          rw [pow_succ]
+        _ = ((z ^ q) ^ (2 ^ (s - 1))) ^ 2 := by rw [pow_mul]
+        _ = (-1) ^ 2 := by
+          have hz' : (z ^ q) ^ (2 ^ (s - 1)) = -1 := by
+            rw [← pow_mul, Nat.mul_comm q (2 ^ (s - 1))]
+            exact hz
+          rw [hz']
+        _ = 1 := by simp
+  · rw [← pow_mul, Nat.mul_comm q (2 ^ (s - 1))]
+    exact ha
+
+/-- Complete correctness from a square witness and a non-residue certificate. -/
+theorem tonelli_shanks_of_square {p s q : ℕ} [Fact p.Prime] {a z b : (ZMod p)ˣ}
+    (hp2 : p ≠ 2) (hs : 1 ≤ s) (hq : q ≠ 0)
+    (hprod : p - 1 = 2 ^ s * q) (hodd : Odd q)
+    (ha : a = b ^ 2) (hz : z ^ (2 ^ (s - 1) * q) = -1) :
+    ∃ r', r' ^ 2 = a := by
+  have hsquare : a ^ (2 ^ (s - 1) * q) = 1 := by
+    rw [ha, ← pow_mul]
+    have htwo : 2 * 2 ^ (s - 1) = 2 ^ s := by
+      calc
+        2 * 2 ^ (s - 1) = 2 ^ 1 * 2 ^ (s - 1) := by rw [pow_one]
+        _ = 2 ^ (1 + (s - 1)) := by rw [pow_add]
+        _ = 2 ^ s := by congr 1; omega
+    have he : 2 * (2 ^ (s - 1) * q) = 2 ^ s * q := by
+      calc
+        2 * (2 ^ (s - 1) * q) = (2 * 2 ^ (s - 1)) * q := by ring
+        _ = 2 ^ s * q := by rw [htwo]
+    rw [he, ← hprod]
+    have hcard : Fintype.card (ZMod p)ˣ = p - 1 := by
+      rw [Fintype.card_units, ZMod.card]
+    rw [← hcard]
+    exact pow_card_eq_one
+  have hinit := tonelli_initial_invariants hp2 hs hq hodd hsquare hz
+  exact tonelli_shanks_correct hinit.1 hinit.2.1 hinit.2.2
+
+/-- Full correctness from an Euler square certificate and a non-residue certificate.
+
+The two-adic decomposition `p - 1 = 2^s * q`, `Odd q`, is supplied explicitly;
+this theorem does not use any hypothesis about GRH. -/
+theorem tonelli_shanks_of_euler {p s q : ℕ} [Fact p.Prime] {a z : (ZMod p)ˣ}
+    (_hp2 : p ≠ 2) (hs : 1 ≤ s) (_hq : q ≠ 0)
+    (_hprod : p - 1 = 2 ^ s * q) (hodd : Odd q)
+    (ha : a ^ (2 ^ (s - 1) * q) = 1)
+    (hz : z ^ (2 ^ (s - 1) * q) = -1) :
+    ∃ r', r' ^ 2 = a := by
+  have hinit := tonelli_initial_invariants _hp2 hs _hq hodd ha hz
+  exact tonelli_shanks_correct hinit.1 hinit.2.1 hinit.2.2
+
+
 end TonelliShanks
