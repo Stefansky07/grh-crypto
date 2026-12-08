@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grh-crypto"
+version = "0.1.0"
+description = "Deterministic number-theory algorithms under Dirichlet GRH"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6", "sympy>=1.13"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+  "common*", "nonresidue*", "modular_sqrt*", "primality*", "primitive_root*",
+  "generator*", "prime_search*", "ntt*", "kth_root*", "irreducible*",
+  "poly_factor*", "field_iso*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

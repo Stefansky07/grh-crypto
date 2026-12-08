@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+export PATH="/workspace/scratch/lean-4.19.0.yfSbeOAD/lean-4.19.0-linux/bin:$PATH"
+PY="$ROOT/.venv/bin/python"
+"$PY" -c 'import pytest, hypothesis, sympy'
+"$PY" -m pytest -q
+(cd lean && lake build)
+"$PY" scripts/check_lean_axioms.py
+for script in benchmarks/scripts/bench_*.py; do
+  [[ -e "$script" ]] || continue
+  "$PY" "$script" --smoke
+done
+printf 'E2E passed at %s\n' "$(git rev-parse --short HEAD)"
