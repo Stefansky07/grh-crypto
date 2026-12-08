@@ -3,8 +3,8 @@
 from common.counters import Counter
 
 
-# Sinclair's seven-base set; see Sorenson--Webster (2015).
-_BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
+# Sorenson--Webster Theorem 1.1: psi_12 > 2**64.
+_BASES = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 _LIMIT = 1 << 64
 
 
@@ -33,7 +33,7 @@ def is_prime_64(n: int, counter: Counter | None = None) -> bool:
     if n < 0 or n >= _LIMIT:
         raise ValueError("deterministic Miller--Rabin requires 0 <= n < 2**64")
     if counter is not None:
-        counter.primality_test()
+        counter.primality_tests += 1
     if n < 2:
         return False
     for prime in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):

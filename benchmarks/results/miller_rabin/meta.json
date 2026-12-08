@@ -1,0 +1,224 @@
+{
+  "command": "benchmarks/scripts/bench_miller_rabin.py --bits 32 64 --samples 60 --output benchmarks/results/miller_rabin",
+  "seed": 2026,
+  "commit": "5a1cd4cef821af88a5b245b18f47b80f5a64a3d4",
+  "git_dirty": true,
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "summary": [
+    {
+      "bits": 11,
+      "samples": 1,
+      "median_least_witness": 3,
+      "max_least_witness": 3,
+      "witness_above_37": 0,
+      "fixed_pseudoprime_witnesses": [
+        3
+      ],
+      "integer_median_evaluated": 2,
+      "prime_median_evaluated": 2,
+      "integer_median_modpows": 2,
+      "prime_median_modpows": 2,
+      "integer_median_seconds": 1.5216999599942937e-05,
+      "prime_median_seconds": 3.2325999200111255e-05,
+      "sinclair_median_modpows": 0,
+      "sinclair_median_seconds": 3.4200020309071988e-06,
+      "prime_bound_median_modpows": 0,
+      "prime_bound_median_seconds": 3.306999133201316e-06
+    },
+    {
+      "bits": 21,
+      "samples": 1,
+      "median_least_witness": 5,
+      "max_least_witness": 5,
+      "witness_above_37": 0,
+      "fixed_pseudoprime_witnesses": [
+        5
+      ],
+      "integer_median_evaluated": 4,
+      "prime_median_evaluated": 3,
+      "integer_median_modpows": 6,
+      "prime_median_modpows": 5,
+      "integer_median_seconds": 1.5981000615283847e-05,
+      "prime_median_seconds": 2.8215999918757007e-05,
+      "sinclair_median_modpows": 4,
+      "sinclair_median_seconds": 1.3285000022733584e-05,
+      "prime_bound_median_modpows": 5,
+      "prime_bound_median_seconds": 0.00014241499957279302
+    },
+    {
+      "bits": 25,
+      "samples": 1,
+      "median_least_witness": 7,
+      "max_least_witness": 7,
+      "witness_above_37": 0,
+      "fixed_pseudoprime_witnesses": [
+        7
+      ],
+      "integer_median_evaluated": 6,
+      "prime_median_evaluated": 4,
+      "integer_median_modpows": 9,
+      "prime_median_modpows": 7,
+      "integer_median_seconds": 1.8742000975180417e-05,
+      "prime_median_seconds": 1.917999907163903e-05,
+      "sinclair_median_modpows": 5,
+      "sinclair_median_seconds": 1.0957999620586634e-05,
+      "prime_bound_median_modpows": 7,
+      "prime_bound_median_seconds": 1.4004999684402719e-05
+    },
+    {
+      "bits": 32,
+      "samples": 61,
+      "median_least_witness": 2,
+      "max_least_witness": 11,
+      "witness_above_37": 0,
+      "fixed_pseudoprime_witnesses": [
+        11
+      ],
+      "integer_median_evaluated": 1,
+      "prime_median_evaluated": 1,
+      "integer_median_modpows": 2,
+      "prime_median_modpows": 2,
+      "integer_median_seconds": 8.322000212501734e-06,
+      "prime_median_seconds": 1.355800122837536e-05,
+      "sinclair_median_modpows": 2,
+      "sinclair_median_seconds": 9.027997293742374e-06,
+      "prime_bound_median_modpows": 2,
+      "prime_bound_median_seconds": 8.621998858870938e-06
+    },
+    {
+      "bits": 41,
+      "samples": 1,
+      "median_least_witness": 13,
+      "max_least_witness": 13,
+      "witness_above_37": 0,
+      "fixed_pseudoprime_witnesses": [
+        13
+      ],
+      "integer_median_evaluated": 12,
+      "prime_median_evaluated": 6,
+      "integer_median_modpows": 12,
+      "prime_median_modpows": 6,
+      "integer_median_seconds": 0.00014260999887483194,
+      "prime_median_seconds": 6.208500053617172e-05,
+      "sinclair_median_modpows": 2,
+      "sinclair_median_seconds": 2.2194999473867938e-05,
+      "prime_bound_median_modpows": 6,
+      "prime_bound_median_seconds": 5.623399920295924e-05
+    },
+    {
+      "bits": 42,
+      "samples": 1,
+      "median_least_witness": 17,
+      "max_least_witness": 17,
+      "witness_above_37": 0,
+      "fixed_pseudoprime_witnesses": [
+        17
+      ],
+      "integer_median_evaluated": 16,
+      "prime_median_evaluated": 7,
+      "integer_median_modpows": 16,
+      "prime_median_modpows": 7,
+      "integer_median_seconds": 0.00014206700143404305,
+      "prime_median_seconds": 6.76809977449011e-05,
+      "sinclair_median_modpows": 4,
+      "sinclair_median_seconds": 3.888400169671513e-05,
+      "prime_bound_median_modpows": 7,
+      "prime_bound_median_seconds": 6.197900074766949e-05
+    },
+    {
+      "bits": 49,
+      "samples": 1,
+      "median_least_witness": 23,
+      "max_least_witness": 23,
+      "witness_above_37": 0,
+      "fixed_pseudoprime_witnesses": [
+        23
+      ],
+      "integer_median_evaluated": 22,
+      "prime_median_evaluated": 9,
+      "integer_median_modpows": 38,
+      "prime_median_modpows": 18,
+      "integer_median_seconds": 0.00022659699970972724,
+      "prime_median_seconds": 9.8944001365453e-05,
+      "sinclair_median_modpows": 11,
+      "sinclair_median_seconds": 0.0001335259985353332,
+      "prime_bound_median_modpows": 18,
+      "prime_bound_median_seconds": 9.35259995458182e-05
+    },
+    {
+      "bits": 62,
+      "samples": 1,
+      "median_least_witness": 37,
+      "max_least_witness": 37,
+      "witness_above_37": 0,
+      "fixed_pseudoprime_witnesses": [
+        37
+      ],
+      "integer_median_evaluated": 36,
+      "prime_median_evaluated": 12,
+      "integer_median_modpows": 36,
+      "prime_median_modpows": 12,
+      "integer_median_seconds": 0.0005548670014832169,
+      "prime_median_seconds": 0.00019160399824613705,
+      "sinclair_median_modpows": 4,
+      "sinclair_median_seconds": 9.213299927068874e-05,
+      "prime_bound_median_modpows": 12,
+      "prime_bound_median_seconds": 0.00018398700194666162
+    },
+    {
+      "bits": 64,
+      "samples": 60,
+      "median_least_witness": 2.0,
+      "max_least_witness": 2,
+      "witness_above_37": 0,
+      "fixed_pseudoprime_witnesses": [],
+      "integer_median_evaluated": 1.0,
+      "prime_median_evaluated": 1.0,
+      "integer_median_modpows": 1.0,
+      "prime_median_modpows": 1.0,
+      "integer_median_seconds": 1.5144001736189239e-05,
+      "prime_median_seconds": 2.0322000636951998e-05,
+      "sinclair_median_modpows": 1.0,
+      "sinclair_median_seconds": 1.612149935681373e-05,
+      "prime_bound_median_modpows": 1.0,
+      "prime_bound_median_seconds": 1.5601499399053864e-05
+    }
+  ],
+  "sinclair_bases": [
+    2,
+    325,
+    9375,
+    28178,
+    450775,
+    9780504,
+    1795265022
+  ],
+  "bound_37_bases": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37
+  ],
+  "fixed_pseudoprimes": [
+    2047,
+    1373653,
+    25326001,
+    3215031751,
+    2152302898747,
+    3474749660383,
+    341550071728321,
+    3825123056546413051
+  ],
+  "sample_kind": "semiprime_without_twelve_small_prime_factors",
+  "input_sha256": "06986c34d12e94f8faac81ae53c1d00edf725eacca6137c95984dc60e0628669"
+}
