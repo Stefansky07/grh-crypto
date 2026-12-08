@@ -49,11 +49,18 @@ c\leftarrow b^2,\ m\leftarrow i\) 保持三个不变量，且 \(m\) 严格下降
 \(r=a^{(p+3)/8}\)，若 \(r^2\ne a\) 则乘
 \(2^{(p-1)/4}\)。两式都不需要搜索非剩余；\(s=2\) 时也不需要欧拉符号测试。
 
-[证明] Cipolla 在 \(\mathbb F_p[\omega]/(\omega^2-(t^2-a))\) 中计算
-\((t+\omega)^{(p+1)/2}\)。若 \(t^2-a\) 为非剩余，则
-\((t+\omega)^{p+1}=t^2-(t^2-a)=a\)，且奇数次幂的 \(\omega\) 系数为 \(1\)，
-故平方后 \(\omega\) 系数为零。具体地，\((x+y\omega)^2\) 的线性系数为
-\(2xy\)，所以输出 \((x,0)\)。存在这样的 \(t\) 是无条件事实：平方映射在
+[证明] Cipolla 在 \(\mathbb F_p[\omega]/(\omega^2-b)\) 中计算
+\(\beta=(t+\omega)^n\)，其中 \(b=t^2-a\) 为非剩余，\(n=(p+1)/2\)。
+由 \(\omega^p=-\omega\) 得 \((t+\omega)^p=t-\omega\)，故
+\(\beta^2=\alpha^{p+1}=t^2-b=a\)，其中 \(\alpha=t+\omega\)。又
+\[
+\beta^p=\alpha^{np}=\alpha^{n(p+1)-n}=a^n\beta^{-1}
+=a^{n-1}\beta=\beta,
+\]
+最后一步用欧拉证书 \(a^{(p-1)/2}=1\) 与 \(n-1=(p-1)/2\)。
+写 \(\beta=x+y\omega\)，Frobenius 给出 \(x-y\omega=x+y\omega\)，故
+\(2y\omega=0\)。因为 \(p\) 为奇数且 \(\omega\ne0\)，所以 \(y=0\)，
+从而 \(x^2=a\)。存在这样的 \(t\) 是无条件事实：平方映射在
 \(\mathbb F_p\) 上至多二对一，故 \(\sum_t\chi(t^2-a)=-1\)，必有非剩余值。
 
 [证明] 给定有效非剩余后，Tonelli–Shanks 无条件正确。GRH 只保证确定性搜索

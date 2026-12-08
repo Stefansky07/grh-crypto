@@ -10,6 +10,7 @@ PY="$ROOT/.venv/bin/python"
 "$PY" scripts/check_lean_axioms.py
 for script in benchmarks/scripts/bench_*.py; do
   [[ -e "$script" ]] || continue
-  "$PY" "$script" --smoke
+  name="$(basename "$script" .py)"
+  "$PY" "$script" --smoke --output "$ROOT/benchmarks/_runs/${name}_smoke"
 done
 printf 'E2E passed at %s\n' "$(git rev-parse --short HEAD)"
