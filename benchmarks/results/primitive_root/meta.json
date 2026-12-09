@@ -1,0 +1,225 @@
+{
+  "command": "benchmarks/scripts/bench_primitive_root.py --output benchmarks/results/primitive_root",
+  "seed": 2026,
+  "smoke": false,
+  "commit": "39dbc032bc0a387a6611021287d412e4ecabeae3",
+  "git_dirty": true,
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "summary": [
+    {
+      "sample_kind": "fixed",
+      "strategy": "per_factor",
+      "inputs": 13,
+      "median_candidates": 5,
+      "max_root": 69,
+      "total_draws": 0,
+      "total_invocations": 374,
+      "total_scalar_exponentiations": 374,
+      "median_seconds": 0.00012418799997249153
+    },
+    {
+      "sample_kind": "fixed",
+      "strategy": "shared_power",
+      "inputs": 13,
+      "median_candidates": 5,
+      "max_root": 69,
+      "total_draws": 0,
+      "total_invocations": 643,
+      "total_scalar_exponentiations": 643,
+      "median_seconds": 0.0001128219996644475
+    },
+    {
+      "sample_kind": "fixed",
+      "strategy": "batch",
+      "inputs": 13,
+      "median_candidates": 5,
+      "max_root": 69,
+      "total_draws": 0,
+      "total_invocations": 282,
+      "total_scalar_exponentiations": 1286,
+      "median_seconds": 0.00013084400006846408
+    },
+    {
+      "sample_kind": "fixed",
+      "strategy": "randomized_per_factor",
+      "inputs": 13,
+      "median_candidates": 2,
+      "max_root": 251890876972952096839,
+      "total_draws": 37,
+      "total_invocations": 74,
+      "total_scalar_exponentiations": 74,
+      "median_seconds": 5.756500013376353e-05
+    },
+    {
+      "sample_kind": "seeded",
+      "strategy": "per_factor",
+      "inputs": 36,
+      "median_candidates": 2.0,
+      "max_root": 10,
+      "total_draws": 0,
+      "total_invocations": 250,
+      "total_scalar_exponentiations": 250,
+      "median_seconds": 0.00011901949983439408
+    },
+    {
+      "sample_kind": "seeded",
+      "strategy": "shared_power",
+      "inputs": 36,
+      "median_candidates": 2.0,
+      "max_root": 10,
+      "total_draws": 0,
+      "total_invocations": 333,
+      "total_scalar_exponentiations": 333,
+      "median_seconds": 0.00010994799981745018
+    },
+    {
+      "sample_kind": "seeded",
+      "strategy": "batch",
+      "inputs": 36,
+      "median_candidates": 2.0,
+      "max_root": 10,
+      "total_draws": 0,
+      "total_invocations": 119,
+      "total_scalar_exponentiations": 512,
+      "median_seconds": 0.0001281529996504105
+    },
+    {
+      "sample_kind": "seeded",
+      "strategy": "randomized_per_factor",
+      "inputs": 36,
+      "median_candidates": 2.5,
+      "max_root": 12415472667545823689,
+      "total_draws": 115,
+      "total_invocations": 240,
+      "total_scalar_exponentiations": 240,
+      "median_seconds": 0.00011042400024052768
+    }
+  ],
+  "fixed_inputs": [
+    [
+      2,
+      [],
+      false
+    ],
+    [
+      41,
+      [
+        2,
+        5
+      ],
+      false
+    ],
+    [
+      65537,
+      [
+        2
+      ],
+      false
+    ],
+    [
+      998244353,
+      [
+        2,
+        7,
+        17
+      ],
+      false
+    ],
+    [
+      1000000007,
+      [
+        2,
+        500000003
+      ],
+      false
+    ],
+    [
+      110881,
+      [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      false
+    ],
+    [
+      161831,
+      [
+        2,
+        5,
+        16183
+      ],
+      false
+    ],
+    [
+      129361,
+      [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      false
+    ],
+    [
+      71761,
+      [
+        2,
+        3,
+        5,
+        13,
+        23
+      ],
+      false
+    ],
+    [
+      185641,
+      [
+        2,
+        3,
+        5,
+        7,
+        13,
+        17
+      ],
+      false
+    ],
+    [
+      18446744073709551557,
+      [
+        2,
+        11,
+        137,
+        547,
+        5594472617641
+      ],
+      false
+    ],
+    [
+      18446744073709551629,
+      [
+        2,
+        7,
+        658812288346769701
+      ],
+      true
+    ],
+    [
+      811656739243220271677,
+      [
+        2,
+        11,
+        18446744073709551629
+      ],
+      true
+    ]
+  ],
+  "input_sha256": "363cb42758452a948b3ecf6cac0a0290b41eac4e53dd5ac5db0fc49633a9b749",
+  "timing_caveat": "Single-run finite-sample observations, not asymptotics.",
+  "randomized_caveat": "Randomized rows return some root, not the least root."
+}
