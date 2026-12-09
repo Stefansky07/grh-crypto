@@ -1,0 +1,5 @@
+case,bits,p,d,prime_factors,strategy,mode,value,candidates,modular_exponentiations,certificate_cost,median_seconds,min_seconds,max_seconds,seed
+0,2,2,1,[],per_factor,direct,1,1,0,0,3.865000053338008e-06,3.3819997042883188e-06,3.4503000279073603e-05,2026
+0,2,2,1,[],per_factor,primitive_power,1,1,1,1,1.812050004446064e-05,1.6805000086606015e-05,9.852999937720597e-05,2026
+0,2,2,1,[],shared_power,direct,1,1,0,0,3.506499979266664e-06,2.99400016956497e-06,7.474000085494481e-06,2026
+0,2,2,1,[],shared_power,primitive_power,1,1,1,1,1.7705000118439784e-05,1.5360000361397397e-05,0.000526717999491666,2026
