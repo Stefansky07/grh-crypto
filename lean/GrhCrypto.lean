@@ -8,3 +8,4 @@ import GrhCrypto.KthRoot
 import GrhCrypto.Irreducible
 import GrhCrypto.PolyFactor
 import GrhCrypto.FieldIso
+import GrhCrypto.AMM
