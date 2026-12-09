@@ -1,7 +1,6 @@
 """Rabin and Ben-Or irreducibility tests and dictionary-order construction."""
 
 import random
-from dataclasses import dataclass
 
 from common.counters import Counter
 from common.poly import degree, divmod_poly, gcd, monic, powmod, sub, validate_modulus
