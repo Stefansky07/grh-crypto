@@ -60,7 +60,7 @@ def timed_search(p, d, factors, strategy, limit=None, primitive=False):
     return result, counter, elapsed
 
 
-def main():
+def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--smoke", action="store_true")
@@ -68,6 +68,12 @@ def main():
     args = parser.parse_args()
     if args.smoke:
         args.output = args.output.with_name(args.output.name + "_run")
+    return args
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    args = parse_args()
     seed = 2026
     from sympy import factorint
     fixed = [(p, d, tuple(sorted(factorint(d)))) for p, d in FIXED]
