@@ -23,7 +23,7 @@ def main() -> int:
         if FORBIDDEN.search(text):
             errors.append(f"{path}: forbidden proof hole or axiom")
         for match in re.finditer(
-            r"^namespace\s+(\w+)(.*?)^end\s+\1", text, re.MULTILINE | re.DOTALL
+            r"^namespace\s+([A-Za-z0-9_.]+)(.*?)^end\s+\1", text, re.MULTILINE | re.DOTALL
         ):
             prefix, block = match.group(1), match.group(2)
             names.extend(
@@ -31,7 +31,7 @@ def main() -> int:
                 for name in re.findall(r"^(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)", block, re.MULTILINE)
             )
         outside = re.sub(
-            r"^namespace\s+\w+.*?^end\s+\w+", "", text, flags=re.MULTILINE | re.DOTALL
+            r"^namespace\s+[A-Za-z0-9_.]+.*?^end\s+[A-Za-z0-9_.]+", "", text, flags=re.MULTILINE | re.DOTALL
         )
         names.extend(re.findall(r"^(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)", outside, re.MULTILINE))
     probe = ROOT / "lean" / "AxiomCheck.lean"

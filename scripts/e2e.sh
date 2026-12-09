@@ -2,6 +2,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
 export PATH="/workspace/scratch/lean-4.19.0.yfSbeOAD/lean-4.19.0-linux/bin:$PATH"
 PY="$ROOT/.venv/bin/python"
 "$PY" -c 'import pytest, hypothesis, sympy'

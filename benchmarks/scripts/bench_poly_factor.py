@@ -44,7 +44,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--seconds", type=float, default=15.0)
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", "--output", dest="out", type=Path, required=True)
     args = parser.parse_args()
     cases = CASES[:2] if args.smoke else CASES
     if not 10 <= args.seconds <= 25:

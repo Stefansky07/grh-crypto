@@ -5,3 +5,6 @@ import GrhCrypto.PrimitiveRoot
 import GrhCrypto.Subgroup
 import GrhCrypto.NTT
 import GrhCrypto.KthRoot
+import GrhCrypto.Irreducible
+import GrhCrypto.PolyFactor
+import GrhCrypto.FieldIso
