@@ -1,0 +1,9 @@
+{
+  "seed": 2026,
+  "cases": 13,
+  "python": "3.13.5",
+  "commit": "c434e1fada1c60755fd0f46f01492e3de4b5f051",
+  "command": "python benchmarks/scripts/bench_irreducible.py --out benchmarks/results/irreducible",
+  "cpu": "x86_64",
+  "smoke": false
+}
