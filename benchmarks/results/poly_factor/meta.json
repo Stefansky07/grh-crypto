@@ -1,0 +1,13 @@
+{
+  "seed": 2026,
+  "cases": 8,
+  "python": "3.13.5",
+  "commit": "e4e343c1ba75c0481154bbd26ca0974296299012",
+  "command": "/workspace/grh-crypto/.venv/bin/python benchmarks/scripts/bench_poly_factor.py --seconds 25 --out benchmarks/results/poly_factor",
+  "pythonpath": "/workspace/grh-crypto-b",
+  "cpu": "x86_64",
+  "smoke": false,
+  "target_seconds": 25.0,
+  "steady_state_repeats": 554,
+  "workload_seconds": 13.862590110999008
+}

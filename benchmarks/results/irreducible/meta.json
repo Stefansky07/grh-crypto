@@ -1,0 +1,13 @@
+{
+  "seed": 2026,
+  "cases": 13,
+  "python": "3.13.5",
+  "commit": "3780049527585a64a02e85f1bf8f8c64ee083921",
+  "command": "/workspace/grh-crypto/.venv/bin/python benchmarks/scripts/bench_irreducible.py --seconds 20 --out benchmarks/results/irreducible",
+  "pythonpath": "/workspace/grh-crypto-b",
+  "cpu": "x86_64",
+  "smoke": false,
+  "target_seconds": 20.0,
+  "steady_state_repeats": 145,
+  "workload_seconds": 11.041617170998506
+}

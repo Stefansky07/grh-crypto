@@ -1,0 +1,13 @@
+{
+  "seed": 2026,
+  "cases": 10,
+  "python": "3.13.5",
+  "commit": "ac0e8e4795435e6ce2210545dc47d11e50ec73c5",
+  "command": "/workspace/grh-crypto/.venv/bin/python benchmarks/scripts/bench_field_iso.py --seconds 15 --out benchmarks/results/field_iso",
+  "pythonpath": "/workspace/grh-crypto-b",
+  "cpu": "x86_64",
+  "smoke": false,
+  "target_seconds": 15.0,
+  "steady_state_repeats": 48,
+  "workload_seconds": 15.124964739999996
+}
