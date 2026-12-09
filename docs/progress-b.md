@@ -7,3 +7,11 @@
 - [实验] 固定种子 2026 的 13 组基准写入 `benchmarks/results/irreducible/{summary.csv,meta.json}`。
 - [Lean] `GrhCrypto.Irreducible` 构建成功，3 个引理均仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
 - [开放] 未形式化完整 Rabin 判定，未核实 Adleman–Lenstra 原初条件与显式常数；随机构造是启发式而非 GRH 确定性算法。
+
+## M9 / Q07 多项式分解（已验收）
+
+- [证明] 实现 SFF、DDF、EDF、完整分解与重数保留接口；确定性候选为穷举，随机候选使用固定种子 2026。
+- [实验] `pytest -q tests/test_poly_factor.py`：5 passed；覆盖小域穷举、SymPy 交叉验证、因子乘回、重数与边界输入。
+- [实验] `benchmarks/results/poly_factor/{summary.csv,meta.json}`：8 组参数，实测 workload 13.86 秒。
+- [Lean] `GrhCrypto.PolyFactor` 构建成功，2 个引理均仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+- [开放] 未实现 Evdokimov GRH 准多项式算法，也未形式化完整 SFF/DDF/EDF；未核实 Rónyai/Huang 原文全部条件与定理编号。
