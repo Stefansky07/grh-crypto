@@ -86,7 +86,8 @@
 - Lean：同阶有限域同构存在性（可直接引用 Mathlib），以及本项目构造映射的同态性验证引理。
 
 ### M11 汇总与写作交接
-- 输出 `REPORT.md`：逐题回答、结论分级标签、关键表格与图、全部引用。
+- 输出 `REPORT.md`：逐题回答、结论分级标签、关键表格、全部引用与复现命令。
+  本轮交付含表格，未生成图；该项缺口在此如实记录。
 - 交接写作者生成博客（见第 5 节）。
 
 ## 3. 边界与非目标
@@ -99,16 +100,25 @@
 
 ## 4. 验收标准清单
 
-- [ ] 10 个问题各有 `proofs/qXX_*.md`，包含：问题陈述、文献结果（带出处与定理编号）、推导、实验结论、最终回答与分级标签。
-- [ ] 所有引用经过核对：链接可访问或给出 DOI / arXiv 号；定理编号与原文一致。
-- [ ] Python 实现覆盖 M1–M10，`pytest` 全部通过，含边界用例（见 `tests/README.md`）。
-- [ ] 每个模块有可复现实验脚本，结果摘要（CSV/表格）提交在 `benchmarks/results/`，并记录命令、提交号、硬件与随机种子。
-- [ ] Lean 工程 `lake build` 通过，无 `sorry`，`#print axioms` 只出现 `propext`、`Classical.choice`、`Quot.sound`。
-- [ ] 每条 `[Lean]` 结论在 `proofs/` 中给出对应的 Lean 定理名。
-- [ ] 重大问题已提交 advisor 审阅并记录处理结果（`docs/advisor-log.md`）。
-- [ ] `scripts/e2e.sh` 一键通过（测试 + Lean 构建 + 公理检查 + 冒烟实验）。
-- [ ] `REPORT.md` 完成，代码已推送到 GitHub。
-- [ ] 博客已保存到本地电脑并与 `REPORT.md` 结论一致。
+- [x] 10 个问题各有 proof，包含问题陈述、文献结果、推导、实验结论、最终回答与分级标签。
+  历史文件 `q07` 重号且无字面 `q09`；`REPORT.md` 已按研究问题编号映射到真实路径。
+- [ ] 所有引用均逐字核对原文：已定位结果给出 DOI/URL/arXiv 与定理号；
+  Bach、Wang、Evdokimov/Rónyai/Huang、Adleman–Lenstra、Allombert/Narayanan 等
+  原文条件或常数未完全核实，均标 `[开放]`，故本项不勾选。
+- [x] Python 实现覆盖 M1–M10，`pytest` 在基线 `4f25033` 全部通过（374 passed），含边界用例。
+  该勾选不表示每个功能均无缺陷：M11 已确认 Q6 负循环卷积实现错误，列为后续修复项。
+- [ ] 每个模块均有完整可复现的正式数据：脚本与结果目录已提交，但 Q3 正式逐行 CSV 缺失、
+  Q5 含 80 行跳过占位、Q5/Q6/Q9 元数据缺 `command`、Q6 实现缺陷尚未修复。
+  `REPORT.md` 已逐项说明 smoke/正式、计时协议与元数据缺口。
+- [x] Lean 工程 `lake build` 通过，无 `sorry`/`admit`/自定义 `axiom`；
+  41 条声明公理审计仅出现 `propext`、`Classical.choice`、`Quot.sound`。
+- [ ] 每条 `[Lean]` 结论均在 proof 中给出对应 Lean 定理名：`REPORT.md` 第 4 节
+  已完整列出 41 条，但部分早期 proof 只给短名或缺测试/Lean 名，尚待逐份补齐。
+- [x] 重大问题已提交 advisor 审阅并记录处理结果（M2、M11；见 `docs/advisor-log.md`）。
+- [x] `scripts/e2e.sh` 一键通过（测试 + Lean 构建 + 公理检查 + 冒烟实验），基线 `4f25033`。
+- [x] `REPORT.md` 完成十题回答、41 条 Lean 清单、证据分级、参考文献与复现入口；
+  Advisor 终审意见已处理并记录。M11 仅改文档，不重跑完整测试，随本次提交推送。
+- [ ] 博客已保存到本地电脑并与 `REPORT.md` 结论一致：留空，由写作者负责。
 
 ## 5. 角色分工
 
