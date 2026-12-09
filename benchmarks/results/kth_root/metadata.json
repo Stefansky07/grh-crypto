@@ -1,0 +1,7 @@
+{
+  "seed": 2026,
+  "repeats": 300,
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "git_head": "f41d2e5690cddff10d6d06590d8275bf3400753a"
+}

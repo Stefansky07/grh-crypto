@@ -9,6 +9,8 @@ class Counter:
     symbol_evaluations: int = 0
     primality_tests: int = 0
     candidates: int = 0
+    corrections: int = 0
+    field_multiplications: int = 0
 
     def modpow(self) -> None:
         self.modular_exponentiations += 1
