@@ -106,9 +106,9 @@
   Bach、Wang、Evdokimov/Rónyai/Huang、Adleman–Lenstra、Allombert/Narayanan 等
   原文条件或常数未完全核实，均标 `[开放]`，故本项不勾选。
 - [x] Python 实现覆盖 M1–M10，`pytest` 在基线 `4f25033` 全部通过（374 passed），含边界用例。
-  该勾选不表示每个功能均无缺陷：M11 已确认 Q6 负循环卷积实现错误，列为后续修复项。
+  该勾选不表示每个功能均无缺陷：M11 确认的 Q6 负循环卷积错误已于 2026-12-12 修复并补测试。
 - [ ] 每个模块均有完整可复现的正式数据：脚本与结果目录已提交，但 Q3 正式逐行 CSV 缺失、
-  Q5 含 80 行跳过占位、Q5/Q6/Q9 元数据缺 `command`、Q6 实现缺陷尚未修复。
+  Q5 含 80 行跳过占位、Q5/Q6/Q9 元数据缺 `command`。
   `REPORT.md` 已逐项说明 smoke/正式、计时协议与元数据缺口。
 - [x] Lean 工程 `lake build` 通过，无 `sorry`/`admit`/自定义 `axiom`；
   41 条声明公理审计仅出现 `propext`、`Classical.choice`、`Quot.sound`。

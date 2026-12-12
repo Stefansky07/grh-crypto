@@ -114,4 +114,4 @@ def negacyclic_convolution(context: NTTContext, left, right):
     b = _inputs(context, list(right) + [0] * (n - len(right)), size=n)
     result = intt(context, [x * y % context.p for x, y in zip(ntt(context, a),
                                                            ntt(context, b))])
-    return [result[i] % context.p for i in range(n // 2)]
+    return [(result[i] - result[i + n // 2]) % context.p for i in range(n // 2)]
